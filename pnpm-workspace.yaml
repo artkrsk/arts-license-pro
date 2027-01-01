@@ -1,4 +1,8 @@
 allowBuilds:
   '@parcel/watcher': true
-  cypress: true
   esbuild: true
+overrides:
+  # archiver 7 reaches glob 10 through archiver-utils, and glob 10 gets no more fixes. Can go with archiver 8.
+  'archiver-utils>glob': ^15.0.14
+  # The components package holds uuid 9. Can go once its version here asks for uuid 11.1.1 or newer.
+  '@wordpress/components>uuid': ^11.1.1
